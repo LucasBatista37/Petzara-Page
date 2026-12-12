@@ -122,4 +122,10 @@ export const TESTIMONIALS = [
         quote: 'Gostei legal',
         author: 'Lucas Santos',
     },
+    {
+        source: 'googlePlay',
+        rating: 5,
+        quote: 'O aplicativo tem uma proposta muito interessante para facilitar a organização de pet shops, principalmente no controle de agendamentos, clientes, animais e finanças. A interface parece prática e os recursos são úteis para o dia a dia. Espero que continue recebendo melhorias, com foco na estabilidade, facilidade de uso e novas funcionalidades. Tem potencial para se tornar uma ótima ferramenta para profissionais do setor pet!',
+        author: 'Caio Pereira batista',
+    },
 ]
