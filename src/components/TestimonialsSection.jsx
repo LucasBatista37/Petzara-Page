@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, MapPin, Quote, Star } from 'lucide-react'
 import { TESTIMONIALS } from '../siteConfig'
@@ -27,6 +28,32 @@ export function isTestimonialComplete(item) {
 /** Depoimentos completos que valem para o idioma da página (padrão: só pt-BR). */
 export function testimonialsFor(locale, list = TESTIMONIALS) {
     return (list || []).filter((item) => isTestimonialComplete(item) && (item.locales || ['pt-BR']).includes(locale))
+}
+
+/** Texto longo fica em 4 linhas, com botão para ler inteiro; o texto completo continua na página. */
+const LONG_QUOTE = 150
+
+function ReviewQuote({ text }) {
+    const { t } = useI18n()
+    const [open, setOpen] = useState(false)
+    const long = text.length > LONG_QUOTE
+    return (
+        <div className="flex-1">
+            <blockquote className={`text-espresso text-base leading-relaxed font-medium ${long && !open ? 'line-clamp-4' : ''}`}>
+                “{text}”
+            </blockquote>
+            {long ? (
+                <button
+                    type="button"
+                    onClick={() => setOpen((v) => !v)}
+                    aria-expanded={open}
+                    className="mt-2 text-sm font-bold text-terracotta hover:text-terracotta-dark"
+                >
+                    {open ? t('testimonials.readLess') : t('testimonials.readMore')}
+                </button>
+            ) : null}
+        </div>
+    )
 }
 
 function initialsOf(name) {
@@ -68,7 +95,7 @@ export default function TestimonialsSection({ preview = false }) {
                     </h2>
                 </motion.div>
 
-                <div className={`grid gap-6 mx-auto items-start ${cols}`}>
+                <div className={`grid gap-6 mx-auto ${cols}`}>
                     {items.map((item, i) => (
                         <motion.figure
                             key={`${item.author}-${i}`}
@@ -76,13 +103,11 @@ export default function TestimonialsSection({ preview = false }) {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={getCardViewport()}
                             transition={{ duration: 0.5, delay: i * 0.08, ease }}
-                            className="bg-white rounded-3xl border border-sand/60 shadow-lg shadow-espresso/5 p-7 sm:p-8 flex flex-col"
+                            className="bg-white rounded-3xl border border-sand/60 shadow-lg shadow-espresso/5 p-6 sm:p-7 flex flex-col h-full"
                         >
-                            <Quote size={28} className="text-terracotta/40 mb-3" aria-hidden="true" />
-                            <blockquote className="text-espresso text-lg leading-relaxed font-medium flex-1">
-                                “{item.quote}”
-                            </blockquote>
-                            <figcaption className="mt-6 pt-5 border-t border-sand/60 flex items-center gap-3">
+                            <Quote size={24} className="text-terracotta/40 mb-3" aria-hidden="true" />
+                            <ReviewQuote text={item.quote} />
+                            <figcaption className="mt-5 pt-4 border-t border-sand/60 flex items-center gap-3">
                                 {item.photo ? (
                                     <img src={item.photo} alt={item.photoAlt || item.author} width="48" height="48" loading="lazy" className="w-12 h-12 rounded-full object-cover shrink-0" />
                                 ) : (

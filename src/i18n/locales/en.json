@@ -343,6 +343,8 @@
       "after": ""
     },
     "sourceGooglePlay": "Google Play review",
+    "readMore": "Read full review",
+    "readLess": "Show less",
     "ratingLabel": "Rated {rating} out of 5"
   },
   "pricing": {
