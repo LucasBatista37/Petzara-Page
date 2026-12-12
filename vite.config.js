@@ -40,6 +40,8 @@ export default defineConfig(({ isSsrBuild }) => ({
         }),
     ].filter(Boolean),
     publicDir: isSsrBuild ? false : 'public',
+    // true só no build das prévias da Vercel: libera as prévias de layout por ?parâmetro (HomePage.jsx).
+    define: { __PZ_PREVIEW_BUILD__: JSON.stringify(process.env.VERCEL_ENV === 'preview') },
     // manifest: o pré-render usa para pôr <link rel="modulepreload"> do catálogo do idioma (e apaga depois).
     build: { manifest: !isSsrBuild },
 }))

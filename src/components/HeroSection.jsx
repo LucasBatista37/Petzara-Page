@@ -8,6 +8,7 @@ import { useHydrated } from '../lib/useHydrated'
 import StoreBadges from './StoreBadges'
 import { LaptopFrame, PhoneFrame } from './DeviceFrames'
 import { isPaidVisit } from '../lib/attribution'
+import { pricingFor, formatPrice } from '../config/pricingByLocale'
 
 /** Android → o CTA principal leva à Play; iPhone → à App Store; nos demais, ao cadastro web (L3). */
 const detectAndroid = () => typeof navigator !== 'undefined' && /android/i.test(navigator.userAgent || '')
@@ -104,8 +105,16 @@ function DualDeviceMockup({ mockupY, isDesktop }) {
 
 // ─── Hero Section ─────────────────────────────────────────────────────────────
 export default function HeroSection() {
-    const { t, tm } = useI18n()
+    const { t, tm, locale, meta } = useI18n()
     const links = useLinks()
+    // Preço depois do teste, à vista logo abaixo dos botões (só onde o idioma tem preço definido: pt-BR).
+    const pricing = pricingFor(locale)
+    const priceAfterTrial = pricing.currency && pricing.monthly != null && pricing.annual != null
+        ? t('hero.priceAfterTrial', {
+            monthly: formatPrice(pricing.monthly, pricing.currency, meta.intl),
+            annual: formatPrice(pricing.annual, pricing.currency, meta.intl),
+        })
+        : null
     // HTML pré-renderizado = versão "desktop, nem Android nem iPhone"; o navegador ajusta logo após hidratar.
     const hydrated = useHydrated()
     const isAndroid = hydrated && detectAndroid()
@@ -230,8 +239,17 @@ export default function HeroSection() {
                             )}
                         </div>
 
+                        {priceAfterTrial && (
+                            <p className="mt-5 text-sm text-espresso/80 font-medium" data-testid="hero-price">
+                                {priceAfterTrial}{' '}
+                                <a href="#precos" className="font-bold text-terracotta underline underline-offset-2 hover:text-terracotta-dark">
+                                    {t('hero.seePlans')}
+                                </a>
+                            </p>
+                        )}
+
                         {/* Bônus de uso */}
-                        <p className="mt-5 text-sm text-espresso/70 font-medium">
+                        <p className={`${priceAfterTrial ? 'mt-2' : 'mt-5'} text-sm text-espresso/70 font-medium`}>
                             <span className="text-sage-dark font-bold">{t('hero.bonusStrong')}</span> {t('hero.bonusText')}
                         </p>
 

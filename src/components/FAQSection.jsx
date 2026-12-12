@@ -67,14 +67,21 @@ function FAQItem({ faq, index, isOpen, onToggle, revealed }) {
 
 export default function FAQSection() {
     const { ref, isInView } = useResponsiveInView()
-    const [openIndex, setOpenIndex] = useState(null)
     const { t, tm } = useI18n()
     const links = useLinks()
     const faqs = (tm('faq.items') || []).map((f) => (
         f.link === 'whatsapp' ? { ...f, link: { href: links.whatsappSupport, label: t('faq.whatsappLink') } } : { ...f, link: null }
     ))
+    // Perguntas com "open": true no catálogo já vêm abertas (fim do teste, migração, equipe, cancelamento):
+    // são as dúvidas que mais seguram o cadastro. Dá para abrir várias ao mesmo tempo.
+    const [openSet, setOpenSet] = useState(() => new Set(faqs.flatMap((f, i) => (f.open ? [i] : []))))
 
-    const toggle = (index) => setOpenIndex(openIndex === index ? null : index)
+    const toggle = (index) => setOpenSet((prev) => {
+        const next = new Set(prev)
+        if (next.has(index)) next.delete(index)
+        else next.add(index)
+        return next
+    })
 
     return (
         <section id="faq" className="py-20 sm:py-28 relative overflow-hidden">
@@ -105,7 +112,7 @@ export default function FAQSection() {
                             key={faq.question}
                             faq={faq}
                             index={index}
-                            isOpen={openIndex === index}
+                            isOpen={openSet.has(index)}
                             onToggle={() => toggle(index)}
                             revealed={isInView}
                         />

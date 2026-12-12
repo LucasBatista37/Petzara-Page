@@ -67,7 +67,9 @@
     "dashboardAlt": "Petzara dashboard",
     "mobileAlt": "Petzara on mobile",
     "notificationTitle": "New appointment!",
-    "notificationText": "Luna — Bath at 10:30 AM"
+    "notificationText": "Luna — Bath at 10:30 AM",
+    "priceAfterTrial": "After the trial: {monthly}/month or {annual}/year on the website.",
+    "seePlans": "See plans"
   },
   "video": {
     "badge": "See it in action",
@@ -325,6 +327,26 @@
     "desktopAlt": "Petzara - {name} theme",
     "mobileAlt": "Petzara mobile - {name} theme"
   },
+  "testimonials": {
+    "badge": "Who uses it",
+    "title": {
+      "before": "What grooming salons",
+      "highlight": "using Petzara",
+      "after": "say"
+    },
+    "cta": "Start free trial",
+    "priceLine": "30 days free, no credit card. Then {monthly}/month.",
+    "priceLineNoPrice": "30 days free, no credit card.",
+    "titleReviews": {
+      "before": "What people say on",
+      "highlight": "Google Play",
+      "after": ""
+    },
+    "sourceGooglePlay": "Google Play review",
+    "readMore": "Read full review",
+    "readLess": "Show less",
+    "ratingLabel": "Rated {rating} out of 5"
+  },
   "pricing": {
     "badge": "Pricing",
     "title": {
@@ -387,7 +409,8 @@
       },
       {
         "question": "What happens when the trial ends?",
-        "answer": "If you don't subscribe, your account becomes read-only: your clients, pets, appointments and finances stay saved and you can look at everything, but you can't create or edit anything until you subscribe. Subscribe and everything is back instantly."
+        "answer": "If you don't subscribe, your account becomes read-only: your clients, pets, appointments and finances stay saved and you can look at everything, but you can't create or edit anything until you subscribe. Subscribe and everything is back instantly.",
+        "open": true
       },
       {
         "question": "Does it send WhatsApp reminders?",
@@ -395,7 +418,8 @@
       },
       {
         "question": "Can I bring in my clients from a planner or spreadsheet?",
-        "answer": "Yes. In the web app (app.petzara.app), go to Clients › Import and upload a CSV spreadsheet with names and phone numbers (there's a template to download; in Excel, just use \"Save as → CSV\"). Duplicate phone numbers are skipped. If your clients are in a paper planner, move them to a simple spreadsheet or send them to us on WhatsApp and we'll help."
+        "answer": "Yes. In the web app (app.petzara.app), go to Clients › Import and upload a CSV spreadsheet with names and phone numbers (there's a template to download; in Excel, just use \"Save as → CSV\"). Duplicate phone numbers are skipped. If your clients are in a paper planner, move them to a simple spreadsheet or send them to us on WhatsApp and we'll help.",
+        "open": true
       },
       {
         "question": "Will you help me set it up?",
@@ -416,11 +440,13 @@
       },
       {
         "question": "How many team members can I add?",
-        "answer": "Unlimited on both plans. Each team member gets their own login with permissions you set per area: you decide what each person can see and do."
+        "answer": "Unlimited on both plans. Each team member gets their own login with permissions you set per area: you decide what each person can see and do.",
+        "open": true
       },
       {
         "question": "How does canceling work?",
-        "answer": "No fees and no phone calls. If you subscribed in the Android app, cancel in Google Play under Payments & subscriptions. If you subscribed in the iPhone app, cancel in Settings > your name > Subscriptions. If you subscribed on the web, cancel anytime in your account settings."
+        "answer": "No fees and no phone calls. If you subscribed in the Android app, cancel in Google Play under Payments & subscriptions. If you subscribed in the iPhone app, cancel in Settings > your name > Subscriptions. If you subscribed on the web, cancel anytime in your account settings.",
+        "open": true
       },
       {
         "question": "Is it hard to learn?",
@@ -452,7 +478,8 @@
       "Secure payments through Google Play and the App Store",
       "Email verification to protect your account",
       "Android and iPhone app on Google Play and the App Store"
-    ]
+    ],
+    "priceLine": "After the 30 free days: {monthly}/month or {annual}/year on the website."
   },
   "sticky": {
     "cta": "Start free trial",

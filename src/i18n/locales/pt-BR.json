@@ -67,7 +67,9 @@
     "dashboardAlt": "Dashboard Petzara",
     "mobileAlt": "Petzara Mobile",
     "notificationTitle": "Novo agendamento!",
-    "notificationText": "Luna — Banho às 10:30"
+    "notificationText": "Luna — Banho às 10:30",
+    "priceAfterTrial": "Depois do teste: {monthly}/mês ou {annual}/ano pelo site.",
+    "seePlans": "Ver planos"
   },
   "video": {
     "badge": "Veja funcionando",
@@ -325,6 +327,26 @@
     "desktopAlt": "Petzara - tema {name}",
     "mobileAlt": "Petzara mobile - tema {name}"
   },
+  "testimonials": {
+    "badge": "Quem já usa",
+    "title": {
+      "before": "O que dizem os pet shops que",
+      "highlight": "usam o Petzara",
+      "after": ""
+    },
+    "cta": "Começar teste grátis",
+    "priceLine": "30 dias grátis, sem cartão. Depois, {monthly}/mês.",
+    "priceLineNoPrice": "30 dias grátis, sem cartão.",
+    "titleReviews": {
+      "before": "O que dizem na",
+      "highlight": "Google Play",
+      "after": ""
+    },
+    "sourceGooglePlay": "Avaliação na Google Play",
+    "readMore": "Ler avaliação completa",
+    "readLess": "Mostrar menos",
+    "ratingLabel": "Nota {rating} de 5"
+  },
   "pricing": {
     "badge": "Preços",
     "title": {
@@ -387,7 +409,8 @@
       },
       {
         "question": "O que acontece quando o teste acaba?",
-        "answer": "Se você não assinar, a conta fica somente leitura: seus clientes, pets, agendamentos e o financeiro continuam guardados e você consegue consultar tudo, mas não cria nem edita nada até assinar. Assinou, volta tudo na hora."
+        "answer": "Se você não assinar, a conta fica somente leitura: seus clientes, pets, agendamentos e o financeiro continuam guardados e você consegue consultar tudo, mas não cria nem edita nada até assinar. Assinou, volta tudo na hora.",
+        "open": true
       },
       {
         "question": "Manda lembrete no WhatsApp?",
@@ -395,7 +418,8 @@
       },
       {
         "question": "Consigo trazer meus clientes do caderno ou planilha?",
-        "answer": "Sim. No sistema pelo navegador (app.petzara.app), em Clientes › Importar, você envia uma planilha CSV com nome e telefone (tem um modelo para baixar; no Excel é só \"Salvar como → CSV\"). Telefones repetidos são ignorados. Se seus clientes estão no caderno, passe para uma planilha simples ou mande para a gente no WhatsApp que ajudamos."
+        "answer": "Sim. No sistema pelo navegador (app.petzara.app), em Clientes › Importar, você envia uma planilha CSV com nome e telefone (tem um modelo para baixar; no Excel é só \"Salvar como → CSV\"). Telefones repetidos são ignorados. Se seus clientes estão no caderno, passe para uma planilha simples ou mande para a gente no WhatsApp que ajudamos.",
+        "open": true
       },
       {
         "question": "Vocês me ajudam a configurar?",
@@ -416,11 +440,13 @@
       },
       {
         "question": "Quantos colaboradores posso adicionar?",
-        "answer": "Ilimitado nos dois planos. Cada colaborador tem login próprio com permissões configuráveis por módulo — você decide o que cada um pode ver e fazer."
+        "answer": "Ilimitado nos dois planos. Cada colaborador tem login próprio com permissões configuráveis por módulo — você decide o que cada um pode ver e fazer.",
+        "open": true
       },
       {
         "question": "Como funciona o cancelamento?",
-        "answer": "Sem multa e sem ligação. Assinou pelo site: cancele quando quiser nas configurações da conta. Assinou pelo app Android: o cancelamento é feito na Google Play, em Pagamentos e assinaturas. Assinou pelo app do iPhone: cancele em Ajustes > seu nome > Assinaturas."
+        "answer": "Sem multa e sem ligação. Assinou pelo site: cancele quando quiser nas configurações da conta. Assinou pelo app Android: o cancelamento é feito na Google Play, em Pagamentos e assinaturas. Assinou pelo app do iPhone: cancele em Ajustes > seu nome > Assinaturas.",
+        "open": true
       },
       {
         "question": "O sistema é difícil de aprender?",
@@ -452,7 +478,8 @@
       "Pagamento seguro processado pelo Stripe",
       "Verificação de e-mail para proteção da conta",
       "App para Android e iPhone na Play Store e na App Store"
-    ]
+    ],
+    "priceLine": "Depois dos 30 dias grátis: {monthly}/mês ou {annual}/ano pelo site."
   },
   "sticky": {
     "cta": "Começar teste grátis",

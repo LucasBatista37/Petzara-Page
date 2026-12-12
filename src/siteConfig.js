@@ -83,3 +83,49 @@ export const CASE_STUDY = {
         { value: '', label: '' },
     ],
 }
+
+/**
+ * Depoimentos de clientes reais (perto do botão de cadastro, antes dos preços). NÃO inventar nada aqui.
+ *
+ * A seção só aparece quando houver pelo menos 1 depoimento completo (frase, nome e pet shop). Com a
+ * lista vazia ela não aparece em nenhum idioma e o código dela nem é baixado.
+ *
+ * Antes de colocar um depoimento: peça autorização por escrito (WhatsApp vale) para usar o nome, o
+ * pet shop, a cidade e a foto, e copie a frase exatamente como a pessoa escreveu.
+ *
+ * Cada item:
+ *   {
+ *     quote: 'Frase real, nas palavras de quem disse',
+ *     author: 'Nome de quem disse',
+ *     role: 'Dona do pet shop',              // opcional
+ *     petshopName: 'Nome do pet shop',
+ *     city: 'Cidade – UF',                    // opcional
+ *     photo: '/depoimentos/ron.webp',         // opcional: imagem em /public (WebP, ~400px, quadrada)
+ *     photoAlt: 'Descrição da foto',          // opcional
+ *     locales: ['pt-BR'],                     // opcional: idiomas da página onde aparece (padrão: só pt-BR)
+ *   }
+ *
+ * Prévia com exemplos marcados como exemplo (nunca em produção): `npm run dev` ou a prévia da Vercel,
+ * abrindo a página com ?previewDepoimentos=1
+ */
+export const TESTIMONIALS = [
+    // Avaliações públicas da Google Play, com o texto exatamente como o autor escreveu e o nome que ele usou lá.
+    {
+        source: 'googlePlay',
+        rating: 5,
+        quote: 'Melhor sistema para gerenciar o centro de estica pet! Recomendo, o aplicativo é sensacional.',
+        author: 'Ronald Jhony',
+    },
+    {
+        source: 'googlePlay',
+        rating: 5,
+        quote: 'Gostei legal',
+        author: 'Lucas Santos',
+    },
+    {
+        source: 'googlePlay',
+        rating: 5,
+        quote: 'O aplicativo tem uma proposta muito interessante para facilitar a organização de pet shops, principalmente no controle de agendamentos, clientes, animais e finanças. A interface parece prática e os recursos são úteis para o dia a dia. Espero que continue recebendo melhorias, com foco na estabilidade, facilidade de uso e novas funcionalidades. Tem potencial para se tornar uma ótima ferramenta para profissionais do setor pet!',
+        author: 'Caio Pereira batista',
+    },
+]
