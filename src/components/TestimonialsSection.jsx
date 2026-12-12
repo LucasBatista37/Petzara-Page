@@ -68,7 +68,7 @@ export default function TestimonialsSection({ preview = false }) {
                     </h2>
                 </motion.div>
 
-                <div className={`grid gap-6 mx-auto ${cols}`}>
+                <div className={`grid gap-6 mx-auto items-start ${cols}`}>
                     {items.map((item, i) => (
                         <motion.figure
                             key={`${item.author}-${i}`}
