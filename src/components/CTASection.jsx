@@ -4,6 +4,7 @@ import { ArrowRight, Check, Shield, Headphones, RefreshCw, CreditCard, Mail, Sma
 import { useLinks } from '../lib/links'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { ease, wordVariant, useResponsiveInView } from '../animations/variants'
+import { pricingFor, formatMoney } from '../config/pricingByLocale'
 
 // Textos em i18n/locales (cta.trust / cta.checks), na mesma ordem. O último item leva à Play.
 const TRUST_ICONS = [Shield, Headphones, RefreshCw, CreditCard, Mail, Smartphone]
@@ -27,8 +28,15 @@ function HeadlineWords({ children, className }) {
 export default function CTASection() {
     const { ref, isInView } = useResponsiveInView()
     const [showPulse, setShowPulse] = useState(false)
-    const { t, tm } = useI18n()
+    const { t, tm, locale, meta } = useI18n()
     const links = useLinks()
+    const pricing = pricingFor(locale)
+    const priceLine = pricing.currency && pricing.monthly != null && pricing.annual != null
+        ? t('cta.priceLine', {
+            monthly: formatMoney(pricing.monthly, pricing.currency, meta.intl),
+            annual: formatMoney(pricing.annual, pricing.currency, meta.intl),
+        })
+        : null
     const trustLabels = tm('cta.trust') || []
     const trustItems = trustLabels.map((label, i) => ({
         icon: TRUST_ICONS[i],
@@ -80,10 +88,23 @@ export default function CTASection() {
                                 initial: { opacity: 0, y: 16 },
                                 animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
                             }}
-                            className="text-white/70 text-lg leading-relaxed mb-8 max-w-lg"
+                            className={`text-white/70 text-lg leading-relaxed ${priceLine ? 'mb-3' : 'mb-8'} max-w-lg`}
                         >
                             {t('cta.subtitle')}
                         </motion.p>
+
+                        {priceLine && (
+                            <motion.p
+                                variants={{
+                                    initial: { opacity: 0, y: 16 },
+                                    animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
+                                }}
+                                className="text-white font-bold text-base mb-8 max-w-lg"
+                                data-testid="cta-price"
+                            >
+                                {priceLine}
+                            </motion.p>
+                        )}
 
                         {/* CTAs */}
                         <motion.div

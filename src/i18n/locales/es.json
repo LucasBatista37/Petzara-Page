@@ -67,7 +67,9 @@
     "dashboardAlt": "Panel de Petzara",
     "mobileAlt": "Petzara en el celular",
     "notificationTitle": "¡Nueva cita!",
-    "notificationText": "Luna — Baño a las 10:30"
+    "notificationText": "Luna — Baño a las 10:30",
+    "priceAfterTrial": "Después de la prueba: {monthly}/mes o {annual}/año en el sitio web.",
+    "seePlans": "Ver planes"
   },
   "video": {
     "badge": "Míralo en acción",
@@ -325,6 +327,17 @@
     "desktopAlt": "Petzara - tema {name}",
     "mobileAlt": "Petzara en el celular - tema {name}"
   },
+  "testimonials": {
+    "badge": "Quienes ya lo usan",
+    "title": {
+      "before": "Lo que dicen las peluquerías caninas que",
+      "highlight": "usan Petzara",
+      "after": ""
+    },
+    "cta": "Empezar prueba gratis",
+    "priceLine": "30 días gratis, sin tarjeta. Después, {monthly}/mes.",
+    "priceLineNoPrice": "30 días gratis, sin tarjeta."
+  },
   "pricing": {
     "badge": "Precios",
     "title": {
@@ -387,7 +400,8 @@
       },
       {
         "question": "¿Qué pasa cuando termina la prueba?",
-        "answer": "Si no te suscribes, la cuenta queda en solo lectura: tus clientes, mascotas, citas y finanzas siguen guardados y puedes consultarlo todo, pero no puedes crear ni editar nada hasta suscribirte. Te suscribes y todo vuelve al instante."
+        "answer": "Si no te suscribes, la cuenta queda en solo lectura: tus clientes, mascotas, citas y finanzas siguen guardados y puedes consultarlo todo, pero no puedes crear ni editar nada hasta suscribirte. Te suscribes y todo vuelve al instante.",
+        "open": true
       },
       {
         "question": "¿Envía recordatorios por WhatsApp?",
@@ -395,7 +409,8 @@
       },
       {
         "question": "¿Puedo traer a mis clientes de la libreta o de una hoja de cálculo?",
-        "answer": "Sí. En el sistema web (app.petzara.app), en Clientes › Importar, subes una hoja de cálculo CSV con nombre y teléfono (hay una plantilla para descargar; en Excel solo usa \"Guardar como → CSV\"). Los teléfonos repetidos se ignoran. Si tus clientes están en una libreta, pásalos a una hoja sencilla o escríbenos por WhatsApp y te ayudamos."
+        "answer": "Sí. En el sistema web (app.petzara.app), en Clientes › Importar, subes una hoja de cálculo CSV con nombre y teléfono (hay una plantilla para descargar; en Excel solo usa \"Guardar como → CSV\"). Los teléfonos repetidos se ignoran. Si tus clientes están en una libreta, pásalos a una hoja sencilla o escríbenos por WhatsApp y te ayudamos.",
+        "open": true
       },
       {
         "question": "¿Me ayudan a configurarlo?",
@@ -416,11 +431,13 @@
       },
       {
         "question": "¿Cuántos colaboradores puedo agregar?",
-        "answer": "Ilimitados en los dos planes. Cada colaborador tiene su propio acceso, con permisos por módulo: tú decides qué puede ver y hacer cada uno."
+        "answer": "Ilimitados en los dos planes. Cada colaborador tiene su propio acceso, con permisos por módulo: tú decides qué puede ver y hacer cada uno.",
+        "open": true
       },
       {
         "question": "¿Cómo cancelo?",
-        "answer": "Sin multas ni llamadas. Si te suscribiste en la app Android, cancelas en Google Play, en Pagos y suscripciones. Si te suscribiste en la app de iPhone, cancelas en Ajustes > tu nombre > Suscripciones. Si te suscribiste en la web, cancelas cuando quieras en la configuración de tu cuenta."
+        "answer": "Sin multas ni llamadas. Si te suscribiste en la app Android, cancelas en Google Play, en Pagos y suscripciones. Si te suscribiste en la app de iPhone, cancelas en Ajustes > tu nombre > Suscripciones. Si te suscribiste en la web, cancelas cuando quieras en la configuración de tu cuenta.",
+        "open": true
       },
       {
         "question": "¿Es difícil de aprender?",
@@ -452,7 +469,8 @@
       "Pago seguro con Google Play y la App Store",
       "Verificación de correo para proteger tu cuenta",
       "App para Android y iPhone en Google Play y la App Store"
-    ]
+    ],
+    "priceLine": "Después de los 30 días gratis: {monthly}/mes o {annual}/año en el sitio web."
   },
   "sticky": {
     "cta": "Empezar prueba gratis",

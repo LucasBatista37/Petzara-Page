@@ -1,7 +1,8 @@
 import { lazy, Suspense, useState, useEffect } from 'react'
 import Navbar from '../components/Navbar'
 import HeroSection from '../components/HeroSection'
-import { SHOW_CASE } from '../siteConfig'
+import { SHOW_CASE, TESTIMONIALS } from '../siteConfig'
+import { useHydrated } from '../lib/useHydrated'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { usePageHead } from '../i18n/usePageHead'
 
@@ -14,6 +15,7 @@ const MultiDeviceSection  = lazy(() => import('../components/MultiDeviceSection'
 const DemoSection         = lazy(() => import('../components/DemoSection'))
 const ColorPaletteSection = lazy(() => import('../components/ColorPaletteSection'))
 const CaseSection         = lazy(() => import('../components/CaseSection'))
+const TestimonialsSection = lazy(() => import('../components/TestimonialsSection'))
 const PricingSection      = lazy(() => import('../components/PricingSection'))
 const FAQSection          = lazy(() => import('../components/FAQSection'))
 const CTASection          = lazy(() => import('../components/CTASection'))
@@ -82,13 +84,27 @@ function SectionFallback() {
     return <div className="min-h-[200px]" />
 }
 
-// Prévia do layout da prova social só no `npm run dev` (?previewCase=1); nunca em produção.
-const previewCase = import.meta.env.DEV && typeof window !== 'undefined'
-    && new URLSearchParams(window.location.search).has('previewCase')
+// Prévias de layout da prova social (?previewCase=1, ?previewDepoimentos=1): só no `npm run dev` e nas
+// prévias da Vercel (VERCEL_ENV=preview no build); nunca em produção. Só depois da hidratação, para o HTML
+// pré-renderizado ficar igual ao de produção.
+const PREVIEW_BUILD = import.meta.env.DEV || (typeof __PZ_PREVIEW_BUILD__ !== 'undefined' && __PZ_PREVIEW_BUILD__)
+function usePreviewFlag(name) {
+    const hydrated = useHydrated()
+    return PREVIEW_BUILD && hydrated && new URLSearchParams(window.location.search).has(name)
+}
+
+/** Algum depoimento completo para o idioma da página? (sem baixar o componente quando não houver) */
+function hasTestimonials(locale) {
+    return TESTIMONIALS.some((item) => item?.quote?.trim() && item?.author?.trim() && item?.petshopName?.trim()
+        && (item.locales || ['pt-BR']).includes(locale))
+}
 
 export default function HomePage() {
     const { locale } = useI18n()
     usePageHead('home')
+    const previewCase = usePreviewFlag('previewCase')
+    const previewTestimonials = usePreviewFlag('previewDepoimentos')
+    const showTestimonials = previewTestimonials || hasTestimonials(locale)
     // Prova social: dados reais só do Brasil por enquanto (CASE_STUDY em pt) → só na página pt-BR.
     const showCase = (SHOW_CASE || previewCase) && locale === 'pt-BR'
     return (
@@ -107,6 +123,10 @@ export default function HomePage() {
                 {/* Prova social (L9): desligada até o Lucas preencher CASE_STUDY com dados reais */}
                 {showCase && (
                     <Suspense fallback={<SectionFallback />}><CaseSection preview={previewCase} /></Suspense>
+                )}
+                {/* Depoimentos reais (TESTIMONIALS em siteConfig.js), com o botão de cadastro embaixo. Sem nenhum, não aparece. */}
+                {showTestimonials && (
+                    <Suspense fallback={<SectionFallback />}><TestimonialsSection preview={previewTestimonials} /></Suspense>
                 )}
                 <Suspense fallback={<SectionFallback />}><PricingSection /></Suspense>
                 <Suspense fallback={<SectionFallback />}><FAQSection /></Suspense>
