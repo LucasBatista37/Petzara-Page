@@ -95,7 +95,9 @@ function usePreviewFlag(name) {
 
 /** Algum depoimento completo para o idioma da página? (sem baixar o componente quando não houver) */
 function hasTestimonials(locale) {
-    return TESTIMONIALS.some((item) => item?.quote?.trim() && item?.author?.trim() && item?.petshopName?.trim()
+    // Mesma regra de isTestimonialComplete em TestimonialsSection: avaliação da Google Play precisa da nota; depoimento direto, do pet shop.
+    return TESTIMONIALS.some((item) => item?.quote?.trim() && item?.author?.trim()
+        && (item.source === 'googlePlay' ? Number.isInteger(item.rating) : Boolean(item.petshopName?.trim()))
         && (item.locales || ['pt-BR']).includes(locale))
 }
 

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, MapPin, Quote } from 'lucide-react'
+import { ArrowRight, MapPin, Quote, Star } from 'lucide-react'
 import { TESTIMONIALS } from '../siteConfig'
 import { ease, useResponsiveInView, getCardViewport } from '../animations/variants'
 import { useLinks } from '../lib/links'
@@ -13,8 +13,15 @@ const PREVIEW = [
     { quote: '[Exemplo] Terceiro depoimento, se houver.', author: '[Nome]', role: '[Função]', petshopName: '[Nome do pet shop]', city: '[Cidade – UF]' },
 ]
 
+/** Avaliação de loja (Google Play): vale com texto, autor e nota. Depoimento direto: exige o nome do pet shop. */
+export function isStoreReview(item) {
+    return item?.source === 'googlePlay'
+}
+
 export function isTestimonialComplete(item) {
-    return Boolean(item && item.quote?.trim() && item.author?.trim() && item.petshopName?.trim())
+    if (!item || !item.quote?.trim() || !item.author?.trim()) return false
+    if (isStoreReview(item)) return Number.isInteger(item.rating) && item.rating >= 1 && item.rating <= 5
+    return Boolean(item.petshopName?.trim())
 }
 
 /** Depoimentos completos que valem para o idioma da página (padrão: só pt-BR). */
@@ -41,6 +48,7 @@ export default function TestimonialsSection({ preview = false }) {
     const priceLine = pricing.currency && pricing.monthly != null
         ? t('testimonials.priceLine', { monthly: formatPrice(pricing.monthly, pricing.currency, meta.intl) })
         : t('testimonials.priceLineNoPrice')
+    const allReviews = items.every(isStoreReview)
     const cols = items.length === 1 ? 'max-w-2xl' : items.length === 2 ? 'max-w-4xl md:grid-cols-2' : 'max-w-6xl md:grid-cols-3'
 
     return (
@@ -56,7 +64,7 @@ export default function TestimonialsSection({ preview = false }) {
                         {t('testimonials.badge')}
                     </span>
                     <h2 className="font-accent text-3xl sm:text-4xl font-extrabold">
-                        <Highlighted parts={tm('testimonials.title')} />
+                        <Highlighted parts={tm(allReviews ? 'testimonials.titleReviews' : 'testimonials.title')} />
                     </h2>
                 </motion.div>
 
@@ -79,7 +87,7 @@ export default function TestimonialsSection({ preview = false }) {
                                     <img src={item.photo} alt={item.photoAlt || item.author} width="48" height="48" loading="lazy" className="w-12 h-12 rounded-full object-cover shrink-0" />
                                 ) : (
                                     <span aria-hidden="true" className="w-12 h-12 rounded-full bg-terracotta/15 text-terracotta font-accent font-extrabold flex items-center justify-center shrink-0">
-                                        {initialsOf(item.petshopName)}
+                                        {initialsOf(item.petshopName || item.author)}
                                     </span>
                                 )}
                                 <span className="min-w-0">
@@ -87,10 +95,21 @@ export default function TestimonialsSection({ preview = false }) {
                                         {item.author}
                                         {item.role ? <span className="font-medium text-taupe"> · {item.role}</span> : null}
                                     </span>
-                                    <span className="text-taupe text-sm flex items-center gap-1.5 mt-0.5">
-                                        <MapPin size={13} aria-hidden="true" className="shrink-0" />
-                                        <span className="truncate">{item.petshopName}{item.city ? ` — ${item.city}` : ''}</span>
-                                    </span>
+                                    {isStoreReview(item) ? (
+                                        <span className="text-taupe text-sm flex items-center gap-1.5 mt-0.5 flex-wrap">
+                                            <span className="flex items-center gap-0.5" role="img" aria-label={t('testimonials.ratingLabel', { rating: item.rating })}>
+                                                {Array.from({ length: 5 }, (_, s) => (
+                                                    <Star key={s} size={14} aria-hidden="true" className={s < item.rating ? 'text-amber-500 fill-amber-500' : 'text-sand'} />
+                                                ))}
+                                            </span>
+                                            <span>· {t('testimonials.sourceGooglePlay')}</span>
+                                        </span>
+                                    ) : (
+                                        <span className="text-taupe text-sm flex items-center gap-1.5 mt-0.5">
+                                            <MapPin size={13} aria-hidden="true" className="shrink-0" />
+                                            <span className="truncate">{item.petshopName}{item.city ? ` — ${item.city}` : ''}</span>
+                                        </span>
+                                    )}
                                 </span>
                             </figcaption>
                         </motion.figure>

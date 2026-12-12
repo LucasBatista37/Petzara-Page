@@ -108,4 +108,18 @@ export const CASE_STUDY = {
  * Prévia com exemplos marcados como exemplo (nunca em produção): `npm run dev` ou a prévia da Vercel,
  * abrindo a página com ?previewDepoimentos=1
  */
-export const TESTIMONIALS = []
+export const TESTIMONIALS = [
+    // Avaliações públicas da Google Play, com o texto exatamente como o autor escreveu e o nome que ele usou lá.
+    {
+        source: 'googlePlay',
+        rating: 5,
+        quote: 'Melhor sistema para gerenciar o centro de estica pet! Recomendo, o aplicativo é sensacional.',
+        author: 'Ronald Jhony',
+    },
+    {
+        source: 'googlePlay',
+        rating: 5,
+        quote: 'Gostei legal',
+        author: 'Lucas Santos',
+    },
+]

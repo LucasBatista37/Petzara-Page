@@ -336,7 +336,14 @@
     },
     "cta": "Começar teste grátis",
     "priceLine": "30 dias grátis, sem cartão. Depois, {monthly}/mês.",
-    "priceLineNoPrice": "30 dias grátis, sem cartão."
+    "priceLineNoPrice": "30 dias grátis, sem cartão.",
+    "titleReviews": {
+      "before": "O que dizem na",
+      "highlight": "Google Play",
+      "after": ""
+    },
+    "sourceGooglePlay": "Avaliação na Google Play",
+    "ratingLabel": "Nota {rating} de 5"
   },
   "pricing": {
     "badge": "Preços",

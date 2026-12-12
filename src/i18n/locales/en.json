@@ -336,7 +336,14 @@
     },
     "cta": "Start free trial",
     "priceLine": "30 days free, no credit card. Then {monthly}/month.",
-    "priceLineNoPrice": "30 days free, no credit card."
+    "priceLineNoPrice": "30 days free, no credit card.",
+    "titleReviews": {
+      "before": "What people say on",
+      "highlight": "Google Play",
+      "after": ""
+    },
+    "sourceGooglePlay": "Google Play review",
+    "ratingLabel": "Rated {rating} out of 5"
   },
   "pricing": {
     "badge": "Pricing",
