@@ -4,7 +4,7 @@ import { ArrowRight, Check, Shield, Headphones, RefreshCw, CreditCard, Mail, Sma
 import { useLinks } from '../lib/links'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { ease, wordVariant, useResponsiveInView } from '../animations/variants'
-import { pricingFor, formatMoney } from '../config/pricingByLocale'
+import { pricingFor, formatPrice } from '../config/pricingByLocale'
 
 // Textos em i18n/locales (cta.trust / cta.checks), na mesma ordem. O último item leva à Play.
 const TRUST_ICONS = [Shield, Headphones, RefreshCw, CreditCard, Mail, Smartphone]
@@ -33,8 +33,8 @@ export default function CTASection() {
     const pricing = pricingFor(locale)
     const priceLine = pricing.currency && pricing.monthly != null && pricing.annual != null
         ? t('cta.priceLine', {
-            monthly: formatMoney(pricing.monthly, pricing.currency, meta.intl),
-            annual: formatMoney(pricing.annual, pricing.currency, meta.intl),
+            monthly: formatPrice(pricing.monthly, pricing.currency, meta.intl),
+            annual: formatPrice(pricing.annual, pricing.currency, meta.intl),
         })
         : null
     const trustLabels = tm('cta.trust') || []

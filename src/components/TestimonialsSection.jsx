@@ -4,7 +4,7 @@ import { TESTIMONIALS } from '../siteConfig'
 import { ease, useResponsiveInView, getCardViewport } from '../animations/variants'
 import { useLinks } from '../lib/links'
 import { useI18n, Highlighted } from '../i18n/I18nProvider.jsx'
-import { pricingFor, formatMoney } from '../config/pricingByLocale'
+import { pricingFor, formatPrice } from '../config/pricingByLocale'
 
 /** Só para a prévia de layout (?previewDepoimentos=1 no dev ou na prévia da Vercel). Nunca vão para produção. */
 const PREVIEW = [
@@ -39,7 +39,7 @@ export default function TestimonialsSection({ preview = false }) {
 
     const pricing = pricingFor(locale)
     const priceLine = pricing.currency && pricing.monthly != null
-        ? t('testimonials.priceLine', { monthly: formatMoney(pricing.monthly, pricing.currency, meta.intl) })
+        ? t('testimonials.priceLine', { monthly: formatPrice(pricing.monthly, pricing.currency, meta.intl) })
         : t('testimonials.priceLineNoPrice')
     const cols = items.length === 1 ? 'max-w-2xl' : items.length === 2 ? 'max-w-4xl md:grid-cols-2' : 'max-w-6xl md:grid-cols-3'
 

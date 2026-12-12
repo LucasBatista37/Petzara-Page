@@ -8,7 +8,7 @@ import { useHydrated } from '../lib/useHydrated'
 import StoreBadges from './StoreBadges'
 import { LaptopFrame, PhoneFrame } from './DeviceFrames'
 import { isPaidVisit } from '../lib/attribution'
-import { pricingFor, formatMoney } from '../config/pricingByLocale'
+import { pricingFor, formatPrice } from '../config/pricingByLocale'
 
 /** Android → o CTA principal leva à Play; iPhone → à App Store; nos demais, ao cadastro web (L3). */
 const detectAndroid = () => typeof navigator !== 'undefined' && /android/i.test(navigator.userAgent || '')
@@ -111,8 +111,8 @@ export default function HeroSection() {
     const pricing = pricingFor(locale)
     const priceAfterTrial = pricing.currency && pricing.monthly != null && pricing.annual != null
         ? t('hero.priceAfterTrial', {
-            monthly: formatMoney(pricing.monthly, pricing.currency, meta.intl),
-            annual: formatMoney(pricing.annual, pricing.currency, meta.intl),
+            monthly: formatPrice(pricing.monthly, pricing.currency, meta.intl),
+            annual: formatPrice(pricing.annual, pricing.currency, meta.intl),
         })
         : null
     // HTML pré-renderizado = versão "desktop, nem Android nem iPhone"; o navegador ajusta logo após hidratar.

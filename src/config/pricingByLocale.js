@@ -47,3 +47,14 @@ export function annualDerived(pricing) {
     const monthsFree = savings > 0 ? Math.round(savings / monthly) : 0
     return { perMonth, savings, monthsFree }
 }
+
+/** Valor em texto corrido, sem centavos quando é redondo: "R$ 49,90", "R$ 499". */
+export function formatPrice(amount, currency, intlLocale) {
+    const whole = Number.isInteger(amount)
+    return new Intl.NumberFormat(intlLocale, {
+        style: 'currency',
+        currency,
+        minimumFractionDigits: whole ? 0 : 2,
+        maximumFractionDigits: whole ? 0 : 2,
+    }).format(amount)
+}
