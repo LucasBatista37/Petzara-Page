@@ -129,6 +129,8 @@ test('CTAs: cadastro com ?lang=es|en e Play com &hl=es|en; pt-BR sem parâmetros
     assert.ok(pt.includes('href="https://app.petzara.app/register"'))
     assert.ok(pt.includes('https://app.petzara.app/register?plan=monthly'))
     assert.doesNotMatch(pt, /[?&](amp;)?lang=|[?&](amp;)?hl=/, 'pt: sem lang/hl')
+    assert.ok(/details\?id=app\.petzara\.twa&amp;referrer=[^"]*&amp;listing=site"/.test(pt), 'pt: Play com a página personalizada do site')
+    assert.doesNotMatch(es + en, /listing=site/, 'es/en: página padrão traduzida')
     assert.ok(pt.includes('wa.me/5513996830085?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Petzara%20e%20gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o.'))
 })
 
