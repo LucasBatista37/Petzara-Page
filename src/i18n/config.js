@@ -30,6 +30,10 @@ export const LOCALE_META = {
         /** parâmetro ?lang= para o cadastro / &hl= para a Play (null = não manda nada; pt continua idêntico) */
         appLang: null,
         playHl: null,
+        /** página personalizada da Play para quem vem do site (Play Console: público "URL", parâmetro "site").
+         *  Só em pt-BR: a página personalizada tem textos só em português. Enquanto não for publicada, a Play
+         *  ignora o parâmetro e mostra a página padrão. */
+        playListing: 'site',
         playBadge: 'https://play.google.com/intl/pt-BR/badges/static/images/badges/pt-br_badge_web_generic.png',
         /** loja brasileira da App Store; selo oficial da Apple no idioma, sem alteração (toolbox.marketingtools.apple.com), servido pelo site */
         appStoreCountry: 'br',
