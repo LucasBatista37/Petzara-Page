@@ -3,7 +3,7 @@
  *
  * - pt-BR continua na raiz: nenhuma URL existente muda.
  * - es em /es/, en em /en/, com slugs traduzidos nas páginas principais.
- * - O blog existe só em pt-BR (não é traduzido; es/en não o listam).
+ * - O blog existe só em pt-BR (não é traduzido; es/en não o listam). O mesmo vale para /parceiros.
  * - Termos e privacidade em es/en são traduções de referência: noindex, fora do sitemap e
  *   fora do hreflang até a revisão jurídica (`indexable: false`).
  *
@@ -108,6 +108,13 @@ export const PAGES = {
         lastmod: '2026-07-01',
         changefreq: 'weekly',
         priority: { 'pt-BR': '0.8' },
+    },
+    /** Programa de Parceiros: só pt-BR (o programa vale só no Brasil), como o blog. */
+    partners: {
+        paths: { 'pt-BR': '/parceiros' },
+        lastmod: '2026-12-18',
+        changefreq: 'monthly',
+        priority: { 'pt-BR': '0.5' },
     },
 }
 

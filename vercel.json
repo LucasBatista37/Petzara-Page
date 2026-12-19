@@ -11,7 +11,7 @@
       "destination": "/:lang/index.html"
     },
     {
-      "source": "/:page(download|termos-de-uso|politica-de-privacidade|blog)",
+      "source": "/:page(download|termos-de-uso|politica-de-privacidade|blog|parceiros)",
       "destination": "/:page/index.html"
     },
     {

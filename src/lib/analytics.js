@@ -169,7 +169,9 @@ export function installClickTracking() {
     const handler = (e) => {
         const a = e.target?.closest?.('a[href]')
         if (!a) return
-        const name = classifyHref(a.href)
+        // data-event="click_partner" (página /parceiros): evento próprio no GA4, sem conversão do Google Ads
+        // nem "Contact" no Pixel — o WhatsApp de quem quer ser parceiro não é lead de pet shop.
+        const name = a.dataset.event || classifyHref(a.href)
         if (!name) return
         const where = a.dataset.track || a.closest('section[id]')?.id || (a.closest('footer') ? 'rodape' : 'outro')
         // Medição própria (sem cookies, vale com ou sem consentimento): só o tipo do botão e onde ele está.

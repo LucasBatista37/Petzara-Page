@@ -169,6 +169,25 @@ test('sitemap.xml: todos os idiomas indexáveis com xhtml:link, sem legais tradu
     for (const old of ['/', '/blog', '/termos-de-uso', '/politica-de-privacidade']) assert.ok(locs.includes(absoluteUrl(old)), old)
 })
 
+test('parceiros: página só em pt-BR, sem hreflang, botão fora das conversões e link no rodapé só em pt-BR', () => {
+    const html = read('/parceiros')
+    const head = headOf(html)
+    assert.match(head, /<title[^>]*>Programa de Parceiros — Petzara<\/title>/)
+    assert.doesNotMatch(head, /hreflang=/, 'página de um idioma só: sem hreflang')
+    const text = visibleText(html)
+    for (const must of ['20% por 12 meses', 'Quero ser parceiro', 'R$ 9,43', 'R$ 2.263,20', 'R$ 95,04', 'Perguntas frequentes']) {
+        assert.ok(text.replace(/\u00a0/g, ' ').includes(must), `/parceiros sem: ${must}`)
+    }
+    const buttons = [...html.matchAll(/<a [^>]*data-event="click_partner"[^>]*>/g)].map((m) => m[0])
+    assert.equal(buttons.length, 2, 'botão no topo e no fim')
+    for (const b of buttons) assert.match(decode(b), /href="https:\/\/wa\.me\/5513996830085\?text=Ol%C3%A1!%20Quero%20ser%20parceiro/)
+    assert.ok(read('/').includes('href="/parceiros"'), 'rodapé pt-BR com o link')
+    for (const other of ['/es/', '/en/', '/es/descargar', '/en/download']) {
+        assert.ok(!read(other).includes('/parceiros'), `${other} não deve ter o link de parceiros`)
+    }
+    assert.ok(!existsSync(fileFor('/es/parceiros')) && !existsSync(fileFor('/en/parceiros')))
+})
+
 test('robots.txt aponta para o sitemap', () => {
     const robots = readFileSync(path.join(dist, 'robots.txt'), 'utf8')
     assert.match(robots, /Sitemap: https:\/\/petzara\.app\/sitemap\.xml/)

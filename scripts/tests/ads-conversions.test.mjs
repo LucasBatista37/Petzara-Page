@@ -36,6 +36,12 @@ test('nada sai sem a tag, com outra conta ou com evento que não é clique medid
     assert.equal(calls.length, 0)
 })
 
+test('WhatsApp da página de parceiros (click_partner) não vira conversão do Google Ads', () => {
+    const { gtag, calls } = fakeGtag()
+    assert.equal(reportAdsClick('click_partner', { adsId: ADS_ACCOUNT, gtag }), false)
+    assert.equal(calls.length, 0)
+})
+
 test('erro na tag nunca quebra o site', () => {
     const gtag = () => { throw new Error('bloqueado') }
     assert.equal(reportAdsClick('click_play', { adsId: ADS_ACCOUNT, gtag }), false)
