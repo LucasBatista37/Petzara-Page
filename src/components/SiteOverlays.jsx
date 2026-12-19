@@ -46,13 +46,17 @@ export default function SiteOverlays() {
     if (!hydrated || fromApp) return null
 
     const showBanner = analyticsConfigured && consent === null
-    const isHome = pageFromPath(location.pathname).page === 'home'
+    const page = pageFromPath(location.pathname).page
+    const isHome = page === 'home'
+    // /parceiros tem o próprio botão de WhatsApp ("Quero ser parceiro"); o flutuante é o de dúvidas de pet shop
+    // e conta como conversão do Google Ads, então não aparece lá.
+    const showWhatsApp = page !== 'partners'
 
     return (
         <>
             {/* Barra de cadastro no celular: só na página inicial e depois de a pessoa responder aos cookies. */}
             {isHome && !showBanner && <StickyMobileCta onVisible={setStickyVisible} />}
-            <FloatingWhatsApp bannerHeight={showBanner ? bannerHeight : 0} onStickyBar={isHome && !showBanner && stickyVisible} />
+            {showWhatsApp && <FloatingWhatsApp bannerHeight={showBanner ? bannerHeight : 0} onStickyBar={isHome && !showBanner && stickyVisible} />}
             {showBanner && <ConsentBanner onHeight={setBannerHeight} />}
         </>
     )

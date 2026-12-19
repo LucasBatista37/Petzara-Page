@@ -18,6 +18,13 @@ const BLOG_META = {
     description: 'Guias práticos para donos de petshop: agendamento, finanças, gestão de equipe e atendimento ao cliente.',
 }
 
+/** Programa de Parceiros: só pt-BR (o programa vale só no Brasil). */
+const PARTNERS_META = {
+    title: 'Programa de Parceiros — Petzara',
+    ogTitle: 'Indique o Petzara e receba 20% por 12 meses — Programa de Parceiros',
+    description: 'Indique o Petzara para pet shops e banho e tosa e receba 20% do valor líquido de cada pagamento, por 12 meses. Sem taxa, sem meta e sem exclusividade.',
+}
+
 function homeJsonLd(locale, t, faqs) {
     const url = absoluteUrl(pathFor('home', locale))
     const pricing = pricingFor(locale)
@@ -58,7 +65,7 @@ function homeJsonLd(locale, t, faqs) {
 
 /**
  * @param {object} opts
- * @param {string} opts.page  home | download | terms | privacy | blog | blogPost
+ * @param {string} opts.page  home | download | terms | privacy | blog | partners | blogPost
  * @param {string} opts.locale
  * @param {object} [opts.post] artigo do blog (page = blogPost)
  */
@@ -106,6 +113,16 @@ export function buildHead({ page, locale = DEFAULT_LOCALE, post } = {}) {
             author: { '@type': 'Organization', name: 'Petzara' },
             publisher: { '@type': 'Organization', name: 'Petzara', logo: { '@type': 'ImageObject', url: `${SITE_ORIGIN}/favicon.svg` } },
         }]
+        return head
+    }
+
+    if (page === 'partners') {
+        const url = absoluteUrl(pathFor('partners', DEFAULT_LOCALE))
+        head.title = PARTNERS_META.title
+        head.description = PARTNERS_META.description
+        head.canonical = url
+        head.og = { ...head.og, url, title: PARTNERS_META.ogTitle, description: PARTNERS_META.description, imageAlt: PARTNERS_META.title }
+        head.twitter = { title: PARTNERS_META.ogTitle, description: PARTNERS_META.description, image: OG_IMAGE }
         return head
     }
 

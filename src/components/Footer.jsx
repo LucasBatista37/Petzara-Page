@@ -9,8 +9,9 @@ import LanguageSwitcher from './LanguageSwitcher'
 export default function Footer() {
     const { t, path, locale } = useI18n()
     const links = useLinks()
-    // O blog é só em português: não aparece no rodapé de es/en.
+    // O blog e o Programa de Parceiros são só em português: não aparecem no rodapé de es/en.
     const blogPath = pathFor('blog', locale)
+    const partnersPath = pathFor('partners', locale)
     return (
         <footer className="bg-espresso text-white/60 py-12 relative overflow-hidden">
             <div className="absolute inset-0 pointer-events-none">
@@ -49,6 +50,7 @@ export default function Footer() {
                             <li><a href="#beneficios" className="hover:text-terracotta transition-colors">{t('footer.benefits')}</a></li>
                             <li><a href="#demo" className="hover:text-terracotta transition-colors">{t('footer.demo')}</a></li>
                             <li><a href="#como-funciona" className="hover:text-terracotta transition-colors">{t('footer.howItWorks')}</a></li>
+                            {partnersPath && <li><Link to={partnersPath} className="hover:text-terracotta transition-colors">{t('footer.partners')}</Link></li>}
                         </ul>
                     </div>
 

@@ -18,6 +18,7 @@ const LEGAL_PAGES = {
 const BlogPage = lazy(() => import('./pages/BlogPage'))
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'))
 const DownloadPage = lazy(() => import('./pages/DownloadPage'))
+const PartnersPage = lazy(() => import('./pages/PartnersPage'))
 
 function PageFallback() {
     return <div className="min-h-screen bg-cream" />
@@ -34,6 +35,7 @@ const ELEMENTS = {
     terms: (locale) => legal('terms', locale),
     privacy: (locale) => legal('privacy', locale),
     blog: () => <BlogPage />,
+    partners: () => <PartnersPage />,
 }
 
 /** Rotas de todos os idiomas, geradas da tabela PAGES (i18n/config.js). */
